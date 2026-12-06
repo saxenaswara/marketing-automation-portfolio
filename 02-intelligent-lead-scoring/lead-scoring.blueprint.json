@@ -1,0 +1,181 @@
+{
+  "name": "Intelligent lead scoring and prioritisation system",
+  "flow": [
+    {
+      "id": 1,
+      "module": "google-sheets:watchRows",
+      "version": 2,
+      "parameters": {
+        "from": "drive",
+        "mode": "select",
+        "limit": 10,
+        "sheetId": "Form responses 1",
+        "__IMTCONN__": null,
+        "spreadsheetId": "/YOUR_SPREADSHEET_ID",
+        "tableFirstRow": "A1:S1",
+        "includesHeaders": true,
+        "valueRenderOption": "FORMATTED_VALUE",
+        "dateTimeRenderOption": "FORMATTED_STRING"
+      },
+      "mapper": {},
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 4,
+      "module": "builtin:BasicRouter",
+      "version": 1,
+      "mapper": null,
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        }
+      },
+      "routes": [
+        {
+          "flow": [
+            {
+              "id": 5,
+              "module": "google-email:sendAnEmail",
+              "version": 4,
+              "parameters": {
+                "__IMTCONN__": null
+              },
+              "mapper": {
+                "to": [
+                  "sales-team@example.com"
+                ],
+                "content": "<p>Hi Sales Team,</p>\n\n<p>A new high-priority prospect has entered the lead qualification system.</p>\n\n<h3>Lead Details</h3>\n\n<p>\n<strong>Name:</strong> {{1.`1`}}<br>\n<strong>Email:</strong> {{1.`2`}}<br>\n<strong>Company:</strong> {{1.`3`}}<br>\n<strong>Website:</strong> {{1.`4`}}<br>\n<strong>Designation:</strong> {{1.`5`}}<br>\n<strong>Industry:</strong> {{1.`6`}}<br>\n<strong>Employee Count:</strong> {{1.`7`}}\n</p>\n\n<h3>Qualification Details</h3>\n\n<p>\n<strong>Total Lead Score:</strong> {{1.`17`}}<br>\n<strong>Lead Category:</strong> {{1.`18`}}<br>\n<strong>Project Requirement:</strong> {{1.`8`}}<br>\n<strong>Expected Timeline:</strong> {{1.`9`}}<br>\n<strong>Budget Readiness:</strong> {{1.`10`}}<br>\n<strong>Decision Authority:</strong> {{1.`11`}}\n</p>\n\n<p><strong>Recommended Action:</strong> Prioritise this prospect for sales outreach and initiate a discovery conversation.</p>\n\n<p>Regards,<br>\nMarketing Automation System</p>",
+                "subject": "HOT LEAD ALERT – {{1.`3`}}",
+                "bodyType": "rawHtml"
+              },
+              "filter": {
+                "name": "Hot Leads – Score 80+",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{1.`17`}}",
+                      "b": "80",
+                      "o": "number:greaterorequal"
+                    }
+                  ]
+                ]
+              },
+              "metadata": {
+                "designer": {
+                  "x": 600,
+                  "y": -300
+                }
+              }
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 6,
+              "module": "google-email:sendAnEmail",
+              "version": 4,
+              "parameters": {
+                "__IMTCONN__": null
+              },
+              "mapper": {
+                "to": [
+                  "sales-team@example.com"
+                ],
+                "content": "\n<p>Hi Sales Team,</p>\n\n<p>A new prospect has entered the lead qualification system.</p>\n\n<h3>Lead Details</h3>\n\n<p>\n<strong>Name:</strong> {{1.`1`}}<br>\n<strong>Email:</strong> {{1.`2`}}<br>\n<strong>Company:</strong> {{1.`3`}}<br>\n<strong>Website:</strong> {{1.`4`}}<br>\n<strong>Designation:</strong> {{1.`5`}}<br>\n<strong>Industry:</strong> {{1.`6`}}<br>\n<strong>Employee Count:</strong> {{1.`7`}}\n</p>\n\n<h3>Qualification Details</h3>\n\n<p>\n<strong>Total Lead Score:</strong> {{1.`17`}}<br>\n<strong>Lead Category:</strong> {{1.`18`}}<br>\n<strong>Project Requirement:</strong> {{1.`8`}}<br>\n<strong>Expected Timeline:</strong> {{1.`9`}}<br>\n<strong>Budget Readiness:</strong> {{1.`10`}}<br>\n<strong>Decision Authority:</strong> {{1.`11`}}\n</p>\n\n<p><strong>Recommended Action:</strong> Add this prospect to the nurture pipeline. Share relevant case studies, technical resources and educational content. Follow up to understand their project requirements and purchasing timeline.</p>\n\n<p>Regards,<br>\nMarketing Automation System</p>\n",
+                "subject": "WARM LEAD – {{1.`3`}}",
+                "bodyType": "rawHtml"
+              },
+              "filter": {
+                "name": "Warm Leads – Score 50–79",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{1.`17`}}",
+                      "b": "50",
+                      "o": "number:greaterorequal"
+                    },
+                    {
+                      "a": "{{1.`17`}}",
+                      "b": "80",
+                      "o": "number:less"
+                    }
+                  ]
+                ]
+              },
+              "metadata": {
+                "designer": {
+                  "x": 600,
+                  "y": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 7,
+              "module": "google-email:sendAnEmail",
+              "version": 4,
+              "parameters": {
+                "__IMTCONN__": null
+              },
+              "mapper": {
+                "to": [
+                  "sales-team@example.com"
+                ],
+                "content": "\n<p>Hi Sales Team,</p>\n\n<p>A new low -priority prospect has entered the lead qualification system.</p>\n\n<h3>Lead Details</h3>\n\n<p>\n<strong>Name:</strong> {{1.`1`}}<br>\n<strong>Email:</strong> {{1.`2`}}<br>\n<strong>Company:</strong> {{1.`3`}}<br>\n<strong>Website:</strong> {{1.`4`}}<br>\n<strong>Designation:</strong> {{1.`5`}}<br>\n<strong>Industry:</strong> {{1.`6`}}<br>\n<strong>Employee Count:</strong> {{1.`7`}}\n</p>\n\n<h3>Qualification Details</h3>\n\n<p>\n<strong>Total Lead Score:</strong> {{1.`17`}}<br>\n<strong>Lead Category:</strong> {{1.`18`}}<br>\n<strong>Project Requirement:</strong> {{1.`8`}}<br>\n<strong>Expected Timeline:</strong> {{1.`9`}}<br>\n<strong>Budget Readiness:</strong> {{1.`10`}}<br>\n<strong>Decision Authority:</strong> {{1.`11`}}\n</p>\n\n<p><strong>Recommended Action:</strong> Add this prospect to the long-term nurture list. Send educational content periodically and monitor engagement for changes in buying intent. Avoid prioritising immediate sales outreach.</p>\n\n<p>Regards,<br>\nMarketing Automation System</p>\n",
+                "subject": "COLD LEAD – {{1.`3`}}",
+                "bodyType": "rawHtml"
+              },
+              "filter": {
+                "name": "Cold Leads – Fallback",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{1.`17`}}",
+                      "b": "50",
+                      "o": "number:less"
+                    }
+                  ]
+                ]
+              },
+              "metadata": {
+                "designer": {
+                  "x": 600,
+                  "y": 300
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "dlq": false,
+      "slots": null,
+      "dataloss": false,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "roundtrips": 1,
+      "sequential": false,
+      "confidential": false,
+      "freshVariables": false,
+      "autoCommitTriggerLast": true
+    },
+    "designer": {
+      "orphans": []
+    }
+  }
+}
